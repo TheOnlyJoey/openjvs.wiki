@@ -4,70 +4,72 @@ checksum is sum of dest addr, length of data and data mod 256
 {|
 !ID !! Required !! Description
 |-
-!  !!  !! broadcast commands (meant for all active nodes, sent to node ID FF)
+!colspan="3"| broadcast commands (meant for all active nodes, sent to node ID FF)
 |-
-| F0 ||  || reset
+| F0 || x || reset
 |-
-| F1 ||  || set node address
+| F1 || x || set node address
 |-
-| F2 ||  || set up communications
-|-
-
-! !! !! initialization commands
-|-
-| 10 ||  || read ID data
-|-
-| 11 ||  || get command format revision
-|-
-| 12 ||  || get JVS revision
-|-
-| 13 ||  || get supported communications versions
-|-
-| 14 ||  || get slave features
-|-
-| 15 ||  || convey ID of main board
+| F2 || &nbsp; || set up communications
 |-
 
-! !! I/O commands
+!colspan="3"| initialization commands
 |-
-| 20 ||  || read switch inputs
+| 10 || x || read ID data
 |-
-| 21 ||  || read coin inputs
+| 11 || x || get command format revision
 |-
-| 22 ||  || read analog inputs
+| 12 || x || get JVS revision
 |-
-| 23 ||  || read rotary inputs
+| 13 || x || get supported communications versions
 |-
-| 24 ||  || read key code input?
+| 14 || x || get slave features
 |-
-| 25 ||  || read screen position input (duckhunt gun style)
-|-
-| 26 ||  || read general-purpose (unrelated to player) input
+| 15 || &nbsp; || convey ID of main board
 |-
 
-| 2e ||  || something with payouts?
+!colspan="3"| I/O commands
 |-
-| 2f ||  || request to retransmit data in case of checksum failure
+| 20 || &nbsp; || read switch inputs
 |-
-
-| 30 ||  || decrease number of coins
+| 21 || &nbsp; || read coin inputs
 |-
-| 31 ||  || output the number of payouts?
+| 22 || &nbsp; || read analog inputs
 |-
-| 32 ||  || general-purpose output
+| 23 || &nbsp; || read rotary inputs
 |-
-| 33 ||  || analog output
+| 24 || &nbsp; || read key code input?
 |-
-| 34 ||  || output character data, e.g. to LCD
+| 25 || &nbsp; || read screen position input (duckhunt gun style)
 |-
-| 35 ||  || output the total number of coins?
-|-
-| 36 ||  || subtract payouts?
-|-
-| 37 ||  || general-purpose output 2
-|-
-| 38 ||  || general-purpose output 3
+| 26 || &nbsp; || read general-purpose (unrelated to player) input
 |-
 
-| 60-7F ||  || reserved for manufacturer-specific commands
+| 2e || &nbsp; || something with payouts?
+|-
+| 2f || x || request to retransmit data in case of checksum failure
+|-
+
+| 30 || &nbsp; || decrease number of coins
+|-
+| 31 || &nbsp; || output the number of payouts?
+|-
+| 32 || &nbsp; || general-purpose output
+|-
+| 33 || &nbsp; || analog output
+|-
+| 34 || &nbsp; || output character data, e.g. to LCD
+|-
+| 35 || &nbsp; || output the total number of coins?
+|-
+| 36 || &nbsp; || subtract payouts?
+|-
+| 37 || &nbsp; || general-purpose output 2
+|-
+| 38 || &nbsp; || general-purpose output 3
+|-
+
+!colspan="3"| Manufacturer-specific
+|-
+| 60-7F || &nbsp; || reserved for manufacturer-specific commands
 |}
