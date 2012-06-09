@@ -1,5 +1,8 @@
-Commands consist of: sync, destination addr, length of data + checksum, data, 1-byte checksum
-checksum is sum of dest addr, length of data and data mod 256
+Command packets consist of the following:
+{|
+| sync (0E) || destination address || length of data + checksum || data byte 1 || data byte 2 || ... || data byte N-1 || checksum
+|}
+The checksum is the sum of the destination address, length of data and data, mod 256
 
 {|
 !ID !! Required !! Description
