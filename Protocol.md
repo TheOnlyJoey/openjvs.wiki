@@ -1,10 +1,10 @@
-This page describes the JVS I/O protocol, which is meant for connecting peripherals to an arcade cabinet's main logic board. The information in this document is based on machine translations of the Jamma Video Standard, third edition (in Japanese, available [here](http://roysmeding.nl/openjvs/JVST_VER3.pdf)) and measurements / dumps taken from a SEGA Naomi Lindbergh arcade machine.
+This page describes the JVS I/O protocol, which is meant for connecting peripherals to an arcade cabinet's main logic board. The information in this document is based on machine translations of the Jamma Video Standard, third edition (in Japanese, available [here](http://roysmeding.nl/openjvs/JVST_VER3.pdf)) and measurements / dumps taken from a SEGA Naomi Universal arcade machine.
 
 ## Physical/electrical layers
 The physical and electrical layers of the protocol consists of RS-485 and a special 'sense' line wired over regular USB-A and USB-B connectors. Messages are sent one byte at a time at 115200 baud, as one start bit (space), 8 data bits and finally a stop bit (mark). The default level of the line is 'mark'.
 
 The sense line is used when sending out addresses to devices on the bus.
-This page describes the JVS I/O protocol. The information in this description comes from the original JVS spec (in Japanese; accessible [here](http://roysmeding.nl/JVST_VER3.pdf)) and from captures done on a SEGA Naomi Lindbergh arcade cabinet.
+This page describes the JVS I/O protocol. The information in this description comes from the original JVS spec (in Japanese; accessible [here](http://roysmeding.nl/JVST_VER3.pdf)) and from captures done on a SEGA Naomi Universal arcade cabinet.
 
 ### Pinout
 ![USB A / B pinouts](http://upload.wikimedia.org/wikipedia/commons/e/e0/USB_TypeAB_Connector_Pinout.svg)
