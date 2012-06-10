@@ -4,6 +4,7 @@ Command packets consist of the following:
 |}
 The checksum is the sum of the destination address, length of data and data, mod 256
 
+Commands marked as 'required' must be implement to conform to the standard. The rest can be left unimplemented, support is indicated by the reply to command 0x14 'get slave features'.
 {|
 !ID !! Required !! Description
 |-
