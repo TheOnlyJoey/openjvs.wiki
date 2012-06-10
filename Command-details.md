@@ -1,3 +1,5 @@
+This is a detailed overview of all the commands listed in the JVS-I/O specification.
+
 ## Commands to all nodes
 These commands can only be broadcast, i.e. sent to address 0xFF. They apply to all nodes, or in the case of command 0xF1 to a node determined by the sense line.
 
@@ -16,7 +18,7 @@ The single-byte bus address to assign
 Two bytes: One status byte and one report byte.
 
 ### 0xF2 -- set communication mode
-This command sets the communication mode used on the bus. This isn't useful for the basic protocol, but is part of a mechanism to support different protocols along with command 0x13 ('get supported communications versions').
+This command sets the communication mode used on the bus. This isn't useful for the basic protocol, but is part of a mechanism to support different protocols along with command 0x13 ('get communications version').
 #### Arguments
 A single-byte communication method ID.
 #### Reply
@@ -87,3 +89,108 @@ This informs an I/O board of the identity of the bus master.
 A zero-terminated string that gives the identify of the bus master, formatted like the reply to command 0x10.
 #### Reply
 Status byte and report byte.
+
+## I/O commands
+### 0x20 -- read switch inputs
+This commands reads the player input switch state. 
+#### Arguments
+The first argument is the number of players to read data for, the second argument is the number of bytes to read
+#### Reply
+The reply consists of status and report codes, a general switch status byte, then the requested switch data. For p players and n bytes per player requested, this implies n*p+1 bytes of switch data. The lay-out of the switch data is given in the table below.
+
+<table>
+  <tr><td> </td> <td>7</td> <td>6</td> <td>5</td> <td>4</td> <td>3</td> <td>2</td> <td>1</td> <td>0</td> </tr>
+  <tr><td>byte 1</td> <td>TEST</td> <td>TILT1</td> <td>TILT2</td> <td>TILT3</td> <td colspan="4">unused</td></tr>
+  <tr><td>byte 2</td> <td>P1 start</td> <td>P1 service</td> <td>P1 up</td> <td>P1 down</td> <td>P1 left</td> <td>P1 right</td> <td>P1 push 1</td> <td>P1 push 2</td></tr>
+  <tr><td>byte 3</td> <td>P1 push 3</td> <td>P1 push 4</td> <td>P1 push 5</td> <td>P1 push 6</td> <td>P1 push 7</td> <td>P1 push 8</td> <td>-</td> <td>-</td></tr>
+
+  <tr><td colspan="9">...</td></tr>
+  <tr><td>byte n</td> <td>P2 start</td> <td>P2 service</td> <td>P2 up</td> <td>P2 down</td> <td>P2 left</td> <td>P2 right</td> <td>P2 push 1</td> <td>P2 push 2</td></tr>
+  <tr><td>byte n+1</td> <td>P2 push 3</td> <td>P2 push 4</td> <td>P2 push 5</td> <td>P2 push 6</td> <td>P2 push 7</td> <td>P2 push 8</td> <td>-</td> <td>-</td></tr>
+</table>
+
+### 0x21 -- read coin inputs
+This reads information from coin processors.
+#### Arguments
+One argument: the number of slots to read
+#### Reply
+For each slot, two bytes are returned. The highest two bits of the first byte contain a status code for the device. The status codes are given in the table below. The rest of the bits contain the number of counted coins for the device.
+
+<table>
+  <tr><th colspan="2">Interpretation of coin slot status codes</th></tr>
+  <tr><th>Code</th> <th>Meaning</th></tr>
+  <tr><td>0</td>    <td>Normal operation</td></tr>
+  <tr><td>1</td>    <td>Coin jam</td></tr>
+  <tr><td>2</td>    <td>System disconnected</td></tr>
+  <tr><td>3</td>    <td>System busy</td></tr>
+</table>
+
+### 0x22 -- read analog inputs
+#### Arguments
+#### Reply
+
+### 0x23 -- read rotary inputs
+#### Arguments
+#### Reply
+
+### 0x24 -- read keypad input
+#### Arguments
+#### Reply
+
+### 0x25 -- read screen position input
+#### Arguments
+#### Reply
+
+### 0x26 -- read general-purpose input
+#### Arguments
+#### Reply
+
+
+### 0x2e -- ??? (related to payouts)
+#### Arguments
+#### Reply
+
+### 0x2f -- retransmit data in case of checksum failure
+#### Arguments
+#### Reply
+
+
+### 0x30 -- decrease number of coins
+#### Arguments
+#### Reply
+
+### 0x31 -- output
+#### Arguments
+#### Reply
+
+### 0x32 -- 
+#### Arguments
+#### Reply
+
+### 0x33 -- 
+#### Arguments
+#### Reply
+
+### 0x34 -- 
+#### Arguments
+#### Reply
+
+### 0x35 -- 
+#### Arguments
+#### Reply
+
+### 0x36 -- 
+#### Arguments
+#### Reply
+
+### 0x37 -- 
+#### Arguments
+#### Reply
+
+### 0x38 -- 
+#### Arguments
+#### Reply
+
+### 0x60-0x7F -- manufacturer-specific commands
+#### Arguments
+#### Reply
