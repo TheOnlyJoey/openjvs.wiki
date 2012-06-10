@@ -3,6 +3,7 @@ The physical and electrical layers of the protocol consists of RS-485 and a spec
 
 ### Pinout
 ![USB A / B pinouts](http://upload.wikimedia.org/wikipedia/commons/e/e0/USB_TypeAB_Connector_Pinout.svg)
+
 1. Sense
 2. Data -
 3. Data +
