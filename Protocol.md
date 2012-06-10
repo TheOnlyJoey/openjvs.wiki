@@ -22,7 +22,7 @@ A 'packet' consists of the following:
 </table>
 
  * 'sync' is always equal to 0xE0, just a method to separate valid packets from noise
- * 'addr' is the destination address of the packet. The bus master always has address 0, other devices on the bus acquire an address by the [address setting procedure][Address setting procedure].
+ * 'addr' is the destination address of the packet. The bus master always has address 0, other devices on the bus acquire an address by the [address setting procedure](Address setting procedure).
  * 'length' is the length of the rest of the packet in bytes: that is, the number of data bytes plus one (the 'sum' byte).
  * 'data' are the data bytes. They tend to adhere to the command spec but this is not a requirement.
 
@@ -55,8 +55,3 @@ Most commands precipitate a reply from the addressed device. The exact format of
   <tr> <td>03</td> </tr>
   <tr> <td>04</td> <td>device busy</td> </tr>
 </table>
-
-## Address setting procedure
-After a bus reset, only the bus master has an address (address 0). The other devices have no address yet and thus cannot be communicated with over the RS-485 bus yet. This is where the 'sense' line described above comes into play.
-
-TODO: write-up of procedure
