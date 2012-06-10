@@ -159,35 +159,35 @@ For each slot, two bytes are returned. The highest two bits of the first byte co
 #### Arguments
 #### Reply
 
-### 0x31 -- output
+### 0x31 -- ??? (related to payouts)
 #### Arguments
 #### Reply
 
-### 0x32 -- 
+### 0x32 -- general-purpose output
 #### Arguments
 #### Reply
 
-### 0x33 -- 
+### 0x33 -- analog output
 #### Arguments
 #### Reply
 
-### 0x34 -- 
+### 0x34 -- output character data
 #### Arguments
 #### Reply
 
-### 0x35 -- 
+### 0x35 -- ??? (related to coins)
 #### Arguments
 #### Reply
 
-### 0x36 -- 
+### 0x36 -- ??? (related to payouts)
 #### Arguments
 #### Reply
 
-### 0x37 -- 
+### 0x37 -- general-purpose output 2
 #### Arguments
 #### Reply
 
-### 0x38 -- 
+### 0x38 -- general-purpose output 3
 #### Arguments
 #### Reply
 
