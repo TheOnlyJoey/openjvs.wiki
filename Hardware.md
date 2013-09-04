@@ -1,3 +1,3 @@
-This page serves to document the hardware used to interface with the bus.
+The hardware openJVS uses to talk to the JVS-I/O bus is a simple USB-RS485 converter with an extra digital input pin hooked up to the 'sense' line.
 
-We will wait until the hardware is complete and shown to work, but currently, we use an FT232R USB-to-serial chip with a SN75176 RS485 interface IC to listen to the bus via a simple Y-splitter. We don't use the sense line as of yet. A full bus master will probably need a few additional components to interface with it. We also haven't configured the FT232R to transmit yet. 
+Schematics coming soon.
