@@ -126,8 +126,11 @@ For each slot, two bytes are returned. The highest two bits of the first byte co
 </table>
 
 ### 0x22 -- read analog inputs
+This reads analog imputs information.
 #### Arguments
+One argument: the number of inputs to read
 #### Reply
+For each input, two bytes are returned. The highest two bits of the first byte contain a status code for the input. The next byte contain the analog value (8 bits value).
 
 ### 0x23 -- read rotary inputs
 #### Arguments
